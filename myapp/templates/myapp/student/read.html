@@ -1,0 +1,16 @@
+{% extends 'myapp/student/base.html' %}
+
+{% block content %}
+<h1> Student DetailView </h1>
+        <div class="bg-white shadow-lg rounded-lg p-6 transform transition-transform hover:scale-105 hover:shadow-xl"
+            x-data="{ hovered: false }" @mouseenter="hovered = true" @mouseleave="hovered = false">
+            <img class="w-24 h-24 rounded-full mx-auto mb-4"
+                src="https://testingbot.com/free-online-tools/random-avatar/200?img={{ object.id }}" alt="object Image">
+            <h2 class="text-xl font-semibold text-center" x-bind:class="hovered ? 'text-blue-500' : ''">
+                {{ object.name }}
+            </h2>
+            <p class="text-center text-gray-600">{{ object.dob }}</p>
+            <p class="text-center text-blue-500">{{ object.email }}</p>
+            <a href="/student/{{ object.id }}/" class="text-center text-blue-500">more info...</a>
+        </div>
+{% endblock %}

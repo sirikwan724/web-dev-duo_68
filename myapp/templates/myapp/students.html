@@ -1,0 +1,10 @@
+<h1>List of Students</h1>
+
+<ol>
+{% for student in students %}
+    <li>
+        <img src="https://testingbot.com/free-online-tools/random-avatar/200?img={{ student.id }}" alt="Student Image">
+        {{ student.name }} - {{ student.dob }} - {{ student.email }}
+    </li>
+{% endfor %}
+</ol>

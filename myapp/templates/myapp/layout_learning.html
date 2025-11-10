@@ -1,0 +1,274 @@
+{% extends "myapp/student/base.html" %}
+
+
+{% block content %}
+
+
+<div class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+  {# max-w-6xl = จำกัดความกว้างคอนเทนต์, mx-auto = จัดกลาง, px-4/py-8 = padding, space-y-12 = ช่องไฟระหว่าง section #}
+
+  <!-- ========================= -->
+  <!-- 0) Container & Max-Width -->
+  <!-- ========================= -->
+  <section class="space-y-4">
+    {# space-y-4 = ช่องไฟระหว่างลูกภายใน section #}
+    <h2 class="text-2xl font-semibold">0) Container &amp; Max-Width</h2>
+    {# text-2xl/font-semibold = หัวข้อย่อยเด่น #}
+    <p class="text-gray-600">
+      ใช้ <code>max-w-*</code> จำกัดความกว้าง + <code>mx-auto</code> จัดกึ่งกลาง + <code>px-*</code> กันขอบจอ
+    </p>
+
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      {# กล่องสาธิต: มีเส้นขอบ/มุมมน/เงา/ช่องไฟ #}
+      <div class="max-w-sm mx-auto bg-purple-50 p-4 rounded">max-w-sm</div>
+      {# กว้างสุด ~24rem และจัดกึ่งกลางด้วย mx-auto #}
+      <div class="max-w-xl mx-auto bg-blue-50 p-4 rounded">max-w-xl</div>
+      {# กว้างขึ้น ~36rem #}
+      <div class="max-w-2xl mx-auto bg-emerald-50 p-4 rounded">max-w-2xl</div>
+      {# กว้างขึ้น ~42rem #}
+      <div class="max-w-full bg-rose-50 p-4 rounded">max-w-full (เต็มกว้าง parent)</div>
+      {# เต็มความกว้างของกล่องพ่อ #}
+    </div>
+
+    <div class="border rounded-lg p-4 bg-white shadow">
+      {# ตัวอย่าง wrapper ทั่วไปในหน้าเว็บ #}
+      <div class="max-w-3xl mx-auto px-4 py-2 bg-gray-50 rounded">
+        Wrapper มักใช้ max-w-* + mx-auto + px-* เพื่อให้เนื้อหาอ่านง่ายทุกขนาดจอ
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ -->
+  <!-- 1) Spacing   -->
+  <!-- ============ -->
+  <section class="space-y-4">
+    <h2 class="text-2xl font-semibold">1) Spacing (margin / padding / space-*)</h2>
+    <p class="text-gray-600">margin = พื้นที่นอกกล่อง • padding = พื้นที่ในกล่อง • space-x/y-* = ช่องว่างระหว่างลูก</p>
+
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      {# ชุดตัวอย่าง margin/padding พื้นฐาน #}
+      <div class="bg-emerald-100 p-4 rounded">p-4 (padding ภายใน 1rem)</div>
+      {# padding ขยายจากขอบกล่องเข้าไป #}
+      <div class="bg-emerald-200 p-2 rounded mt-4">mt-4 (margin-top 1rem)</div>
+      {# margin ดันกล่องออกจากกัน #}
+      <div class="bg-emerald-300 px-6 py-2 rounded mt-4">px-6 + py-2</div>
+      {# padding แยกแกน x/y #}
+      <div class="bg-emerald-400 p-2 rounded my-4">my-4 (margin บน+ล่าง)</div>
+      {# margin แนวตั้งทั้งบนและล่าง #}
+    </div>
+
+    <div class="border rounded-lg p-4 bg-white shadow space-y-4">
+      {# space-x/y-* ทำกับ child ของ flex/grid เพื่อเว้นช่องไฟอัตโนมัติ #}
+      <div class="flex space-x-4">
+        {# แนวนอน: ระยะห่างระหว่างลูกเป็นค่าเดียวกัน #}
+        <div class="bg-indigo-200 p-3 rounded">A</div>
+        <div class="bg-indigo-300 p-3 rounded">B</div>
+        <div class="bg-indigo-400 p-3 rounded">C</div>
+      </div>
+
+      <div class="flex flex-col space-y-4">
+        {# แนวตั้ง: ใช้ flex-col + space-y-* #}
+        <div class="bg-pink-200 p-3 rounded">1</div>
+        <div class="bg-pink-300 p-3 rounded">2</div>
+        <div class="bg-pink-400 p-3 rounded">3</div>
+      </div>
+    </div>
+
+    <div class="border rounded-lg p-4 bg-white shadow">
+      {# เปรียบเทียบการ์ด 3 ใบที่ padding ต่างกัน #}
+      <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded border p-2">
+          <div class="bg-gray-100 h-24 mb-2 rounded"></div>
+          <div class="p-2 bg-white rounded">การ์ดแบบ p-2</div>
+        </div>
+        <div class="rounded border p-4">
+          <div class="bg-gray-100 h-24 mb-4 rounded"></div>
+          <div class="p-4 bg-white rounded">การ์ดแบบ p-4</div>
+        </div>
+        <div class="rounded border p-6">
+          <div class="bg-gray-100 h-24 mb-6 rounded"></div>
+          <div class="p-6 bg-white rounded">การ์ดแบบ p-6</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 2) Flexbox (ตัวอย่างครบเครื่อง) -->
+  <!-- ================================ -->
+  <section class="space-y-4">
+    <h2 class="text-2xl font-semibold">2) Flexbox (justify/items/gap/wrap/grow/shrink/basis/order)</h2>
+    <p class="text-gray-600">
+      คุมแกนหลักด้วย <code>justify-*</code>, แกนรองด้วย <code>items-*</code>, ช่องไฟ <code>gap-*</code>,
+      ตัดบรรทัดด้วย <code>flex-wrap</code>, ขยาย/คงที่ด้วย <code>grow</code>/<code>flex-none</code>,
+      กำหนดขนาดตั้งต้น <code>basis-*</code>, สลับตำแหน่งด้วย <code>order-*</code>
+    </p>
+
+    <!-- justify variants -->
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="flex justify-start gap-2 bg-gray-50 p-2 rounded">
+        <div class="bg-blue-200 p-2 rounded">Start</div>
+        <div class="bg-blue-300 p-2 rounded">Start</div>
+      </div>
+      <div class="flex justify-center gap-2 bg-gray-50 p-2 rounded">
+        <div class="bg-green-200 p-2 rounded">Center</div>
+        <div class="bg-green-300 p-2 rounded">Center</div>
+      </div>
+      <div class="flex justify-between bg-gray-50 p-2 rounded">
+        <div class="bg-yellow-200 p-2 rounded">Left</div>
+        <div class="bg-yellow-300 p-2 rounded">Right</div>
+      </div>
+      <div class="flex justify-around bg-gray-50 p-2 rounded">
+        <div class="bg-pink-200 p-2 rounded">A</div>
+        <div class="bg-pink-300 p-2 rounded">B</div>
+        <div class="bg-pink-400 p-2 rounded">C</div>
+      </div>
+      <div class="flex justify-evenly bg-gray-50 p-2 rounded">
+        <div class="bg-purple-200 p-2 rounded">1</div>
+        <div class="bg-purple-300 p-2 rounded">2</div>
+        <div class="bg-purple-400 p-2 rounded">3</div>
+      </div>
+    </div>
+
+    <!-- items align / stretch -->
+    <div class="border rounded-lg p-4 bg-white shadow">
+      <div class="flex h-24 bg-gray-100 rounded">
+        <div class="flex-1 flex items-start justify-center">items-start</div>
+        <div class="flex-1 flex items-center justify-center">items-center</div>
+        <div class="flex-1 flex items-end justify-center">items-end</div>
+        <div class="flex-1 flex items-stretch">
+          <div class="bg-gray-300 w-full">items-stretch</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- wrap + basis + grow + flex-none + order -->
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="flex flex-wrap gap-2">
+        {# basis-40 = กว้างตั้งต้น ~10rem; grow = ขยายได้เมื่อมีที่ว่าง #}
+        <div class="basis-40 grow bg-teal-100 p-2 rounded">basis-40 grow</div>
+        <div class="basis-40 grow bg-teal-200 p-2 rounded">basis-40 grow</div>
+        <div class="basis-40 grow bg-teal-300 p-2 rounded">basis-40 grow</div>
+        <div class="basis-40 grow bg-teal-400 p-2 rounded">basis-40 grow</div>
+      </div>
+
+      <div class="flex gap-2">
+        {# flex-none = ไม่ยอมยืด/หด (กว้างคงที่) #}
+        <div class="flex-none w-24 bg-orange-200 p-2 rounded">flex-none w-24</div>
+        <div class="flex-1 bg-orange-300 p-2 rounded">flex-1 (กินที่ที่เหลือ)</div>
+        <div class="flex-none w-24 bg-orange-400 p-2 rounded">flex-none w-24</div>
+      </div>
+
+      <div class="flex gap-2">
+        {# order-* = สลับตำแหน่งโดยไม่ย้าย DOM #}
+        <div class="order-3 bg-cyan-200 p-2 rounded">order-3</div>
+        <div class="order-1 bg-cyan-300 p-2 rounded">order-1</div>
+        <div class="order-2 bg-cyan-400 p-2 rounded">order-2</div>
+      </div>
+    </div>
+
+    <!-- Flex Layout Pattern: Sidebar + Content -->
+    <div class="border rounded-lg p-4 bg-white shadow">
+      <!-- แพทเทิร์นที่ส่วนใหญ่ใช้เว็บจริง: Sidebar คงที่ + Content ขยาย ได้ -->
+      <div class="flex gap-4">
+        <aside class="basis-64 shrink-0 bg-gray-100 rounded p-3">Sidebar (basis-64, shrink-0)</aside>
+        <main class="flex-1 bg-gray-50 rounded p-3">Content (flex-1)</main>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-2xl font-semibold">3) Grid Layout</h2>
+    <p class="text-gray-600"> Column in Grid / รวมช่อง column span หรือ row span ปรับตามจอ ด้วย brakepoint</p>
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-red-200 p-2 rounded">1</div>
+        <div class="bg-red-300 p-2 rounded">2</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <!-- hardcode -->
+        <div class="bg-red-200 p-2 rounded">1</div>
+        <div class="bg-red-300 p-2 rounded">2</div>
+        <div class="bg-red-400 p-2 rounded">3</div>
+      </div>
+      <div class="grid grid-cols-5 gap-2">
+        <!-- hardcode -->
+        <div class="bg-red-200 p-2 rounded">1</div>
+        <div class="bg-red-300 p-2 rounded">2</div>
+        <div class="bg-red-400 p-2 rounded">3</div>
+        <div class="bg-red-500 p-2 rounded">4</div>
+      </div>
+      <!-- <div class="grid grid-cols-3 gap-2">
+        {% for i in "123456789" %}
+          <div class="bg-red-200 p-2 rounded">1</div>
+        {% endfor %}
+      </div> -->
+
+    </div>
+    <!-- col-span row-span -->
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="grid grid-cols-4 grid-rows-2 gap-2">
+        <div class="col-span-2 bg-purple-200 p-3 rounded"> A col span-2</div>
+        <div class="bg-purple-300 p-3 rounded">B</div>
+        <div class="bg-purple-400 p-3 rounded">C</div>
+        <div class="row-span-2 bg-purple-200 p-3 rounded"> D row span-2</div>
+        <div class="bg-purple-300 p-3 rounded">E</div>
+        <div class="bg-purple-400 p-3 rounded">F</div>
+      </div>
+    </div>
+
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="grid grid-cols-12 gap-3">
+        <aside class="col-span-12 md:col-span-4 lg:col-span-3 bg-indigo-400 p-3 rounded">Sidebar</aside>
+        <div class="col-span-12 md:col-span-8 lg:col-span-9 bg-indigo-300 p-3 rounded">Main</div>
+        
+      </div>
+    </div>
+    <!-- ลองสร้าง gallery ที่ปรับตามจอ ถ้าจอเล็ก show 1 col-->
+    <!-- จอกลาง show 2 col
+    นอกนั้น show 4 col -->
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <div class="grid lg:grid-cols-4 sm:grid-cols-1 md:grid-cols-2 gap-3">
+        {% for i in "123456" %}
+          <div class="bg-yellow-200 p-3 rounded">Item {{ i }}</div>
+        {% endfor %}
+      </div>
+      <!-- sizeจอ:grid-cols-x -->
+      <!-- for loop 8 div -->
+    
+    </div>
+
+  </section>
+  <section class="space-y-4">
+    <h2 class="text-2xl font-semibold">4) Brakepoint</h2>
+    <p class="text-gray-600">brakepoint size จอ ทำอะไรได้บ้าง</p>
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <!-- flex -->
+       <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1 bg-teal-200 p-4 rounded">block 1</div>
+        <div class="flex-1 bg-teal-300 p-4 rounded">block 2</div>
+        <div class="flex-1 bg-teal-400 p-4 rounded">block 3</div>
+       </div>
+       <div class="mt-2 p-2 md:p-10 md:mt-10 bg-gray-200 rounded">Padding show</div>
+        <div class="flex gap-2">
+          <div class="order-3 md:order-none bg-cyan-200 p-2 rounded">order-3</div>
+          <div class="order-1 md:order-none bg-cyan-300 p-2 rounded">order-1</div>
+          <div class="order-2 md:order-none bg-cyan-400 p-2 rounded">order-2</div>
+        </div>
+    </div>
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3">
+      <p class="hidden md:block text-green-700">show ในจอ md+</p>
+      <p class="block md:hidden text-red-500">show ในจอ เล็ก</p>
+    </div>
+  </section>
+  <section>
+    <h2 class="text-2xl font-semibold">5) Playground Flex</h2>
+    <div class="border rounded-lg p-4 bg-white shadow space-y-3 h-48">
+      <div class="flex justify-start items-end w-full h-full">
+        <div class="px-4 bg-lime-600 p-2 rounded">order-2</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% endblock content %}

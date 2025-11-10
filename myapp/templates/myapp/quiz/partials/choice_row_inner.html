@@ -1,0 +1,45 @@
+<div class="flex items-start justify-between gap-3">
+  <div>
+    <div class="text-xs text-gray-400">ลำดับ: {{ choice.order }}</div>
+    <div class="mt-1 text-base font-medium">
+      {{ choice.text }}
+      {% if choice.is_correct %}
+        <span class="ml-2 inline-flex items-center rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">ถูก</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2">
+        <form
+            method="post"
+            hx-post="{% url 'choice_toggle_correct' choice.id %}"
+            hx-headers = '{"HX-method" : "PATCH"}'
+            hx-target="#choice-content-{{ choice.id }}"
+            hx-swap="innerHTML"
+        >    
+            {% csrf_token %}
+                {% if choice.is_correct %} 
+                    <button class="px-3 py-2 rounded bg-purple-600 text-white">
+                        ทำให้ผิด
+                    </button>
+                {% else %}
+                    <button class="px-3 py-2 rounded border border-purple-400">
+                        ทำให้ถูก
+                    </button>        
+                {%endif%}
+            </button>
+        </form>
+        <form 
+            method="post"
+            hx-post = "{% url 'choice_delete' choice.id %}"
+            hx-headers = '{"HX-method" : "DELETE"}'
+            hx-target = "#choice-{{ choice.id }}"
+            hx-swap = "delete"
+            hx-confirm = "ลบตัวเลือกข้อนี้หรือไม่ ?"
+        >
+            {% csrf_token %}
+            <button class="px-3 py-2 rounded bg-red-600 text-white">ลบ</button>
+        </form>
+
+  </div>
+</div>

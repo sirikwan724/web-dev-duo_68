@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Robot List (HTMX)</h1>
+
+<ol id="robot-list">
+    {% for robot in object_list %}
+        <li id="item-{{ robot.id }}">
+            <a href="{% url 'robot_detail' pk=robot.id %}">{{ robot.name }}</a>
+            - {{ robot.date_of_manufacture|date }}
+            - {{ robot.manufacturer.name }}
+            - {{ robot.owner.username }}
+            <a href="{% url 'robot_update' pk=robot.id %}">Update</a>
+
+            <!-- เปลี่ยนจากลิงก์ธรรมดาเป็นปุ่ม HTMX -->
+            <button
+                hx-delete="{% url 'htmx_item_delete' robot.id %}"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                hx-target="#item-{{ robot.id }}"
+                hx-swap="outerHTML"
+                class="text-red-600 hover:underline">
+                Delete
+            </button>
+        </li>
+    {% empty %}
+        <li>No robots found.</li>
+    {% endfor %}
+    <li><a href="{% url 'robot_create' %}">Create</a></li>
+</ol>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+<form method="post" action="{% url 'student_create' %}">
+    {% csrf_token %}
+    {{ form.name }}
+    <input type="date" name="dob">
+    {{ form.email }}
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Create Student</button>
+</form>

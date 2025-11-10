@@ -1,0 +1,9 @@
+<ul id="choice-list" class="mt-4 space-y-3 list-none">
+    {% for choice in choices %}
+        <li id="choice-{{ choice.id }}" class="rounded border border-gray-200 p-4">
+            <div id="choice-content-{{ choice.id }}">
+                {% include "myapp/quiz/partials/choice_row_inner.html" with choice=choice %}
+            </div>
+        </li>
+    {% endfor %}
+</ul>

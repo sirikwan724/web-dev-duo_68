@@ -1,0 +1,45 @@
+{% extends 'myapp/student/base.html' %}
+
+{% block content %}
+<div>
+    <a href="{% url 'student_create' %}" class="btn-wana">Create New Student</a>
+</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for student in object_list %}
+        <div class="bg-white shadow-lg rounded-lg p-6 transform transition-transform hover:scale-105 hover:shadow-xl"
+            x-data="{ hovered: false }" @mouseenter="hovered = true" @mouseleave="hovered = false">
+            <img class="w-24 h-24 rounded-full mx-auto mb-4"
+                src="https://testingbot.com/free-online-tools/random-avatar/200?img={{ student.id }}" alt="Student Image">
+            <h2 class="text-xl font-semibold text-center" x-bind:class="hovered ? 'text-blue-500' : ''">
+                {{ student.name }}
+            </h2>
+            <p class="text-center text-gray-600">{{ student.dob }}</p>
+            <p class="text-center text-blue-500">{{ student.email }}</p>
+            <div class="w-full flex justify-between mt-4">
+            <a href="{% url 'student_read' pk=student.id %}" class="text-blue-600 hover:text-blue-400">Read</a>
+            <a href="{% url 'student_update' pk=student.id %}" class="text-blue-600 hover:text-blue-400">Update</a>
+            <a href="{% url 'student_delete' pk=student.id %}" class="text-blue-600 hover:text-blue-400">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+<div class="mt-10 w-full py-2 bg-green-900 text-white flex justify-around">
+<div class="mx-auto">
+    <span class="step-links">
+        {% if page_obj.has_previous %}
+        <a href="?page=1">« first</a>
+        <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">last »</a>
+        {% endif %}
+    </span>
+</div>
+</div>
+{% endblock %}

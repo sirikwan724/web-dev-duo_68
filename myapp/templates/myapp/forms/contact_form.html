@@ -1,0 +1,16 @@
+<form method="post">
+    {% csrf_token %}
+    {{ form.name }} <br/>
+    <input type="date" name="dob"/> <br/>
+    {{ form.email }} <br/>
+    <button type="submit">Submit</button>
+</form>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if success_message %}
+    <p style="color:green;">{{ success_message }}</p>
+{% endif %}
+              

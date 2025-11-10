@@ -1,0 +1,60 @@
+{% extends "myapp/student/base.html" %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto p-6 space-y-6">
+    <div class="bg-white rounded-xl shadow p-4">
+        <div class="flex items-start justify-between">
+            <div>
+                <h1 class="text-xl font-semibold">จัดการตัวเลือก (Choices)</h1>
+                <p class="text-gray-700 mt-1">คำถาม: <span class="font-medium">{{ question.text }}</span></p>
+                <p class="text-xs text-gray-400 mt-1">
+                ลำดับ: {{ question.order }} · สร้างเมื่อ {{ question.created_at|date:"Y-m-d H:i" }}
+                </p>
+            </div>
+            <a href="{% url 'activity_builder' question.activity_id %}" class="px-3 py-2 rounded bg-gray-800 text-white">
+                ◀ กลับกิจกรรม
+            </a>
+        </div>
+  </div>
+  <form
+    method="post"
+    hx-post = "{% url 'choice_create' question.id %}"
+    hx-target = '#choice-list'
+    hx-swap = "outerHTML"
+    class="bg-white rounded-xl shadow p-4 space-y-4">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-3">
+            <div class="md:col-span-4">
+                <label class="block text-sm text-gray-700">ข้อความตัวเลือก</label>
+                <input type="text" name="choice_text" placeholder="ตัวเลือก..." class="mt-1 w-full rounded border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-700">ลำดับ</label>
+                <input type="number" name="choice_order" value="1" min="1" class="mt-1 w-24 rounded border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div class="flex items-end">
+                <label class="inline-flex items-center gap-2 text-sm">
+                <input type="checkbox" name="is_correct" class="rounded border-gray-300 accent-indigo-600">
+                ถูก
+                </label>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="submit" class="px-3 py-2 rounded bg-indigo-600 text-white">+ เพิ่มตัวเลือก</button>
+            <button type="reset" class="px-3 py-2 rounded bg-red-600 text-white">Clear</button>
+        </div>
+    </form>
+
+    <section class="rounded-2xl bg-white shadow p-6">
+        <h2 class="text-xl font-medium text-gray-800"> ตัวเลือกทั้งหมด </h2>
+            {% include "myapp/quiz/partials/choice_list.html" with choice=choice question=question %}
+    </section>
+</div>
+
+
+
+
+
+
+
+{% endblock %}

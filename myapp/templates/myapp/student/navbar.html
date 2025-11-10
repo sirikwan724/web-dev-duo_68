@@ -1,0 +1,49 @@
+<!-- navbar.html -->
+ <!-- <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900 text-white shadow"> -->
+<nav class="bg-indigo-700 text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      
+      <!-- Test โลโก้ -->
+      <div class="flex items-center space-x-2">
+        <span class="text-2xl font-bold">Quizerrr</span>
+      </div>
+
+      <!-- เมนู -->
+      <div class="hidden md:flex space-x-6">
+        <a href="/" class="hover:text-gray-200">Home</a>
+        <a href="/layout-learning/" class="hover:text-gray-200">Tailwind Layout</a>
+        <a href="/component-learning/" class="hover:text-gray-200">Tailwind Component</a>
+        <a href="/alpinejs-learning" class="hover:text-gray-200">AlpineJS</a>
+        <a href="{% url 'activity_list' %}" class="hover:text-gray-200">Quiz Manager</a>
+        <a href="{% url 'htmx_items_list' %} " class="hover:text-gray-200">HTMX Learning</a>
+      </div>
+
+      <!-- ส่วน Login/Logout -->
+      <div class="hidden md:flex items-center space-x-4">
+        {% if user.is_authenticated %}
+          <span class="font-medium">👤 {{ user.username }}</span>
+          <a href="{% url 'logout' %}" 
+             class="px-3 py-1 bg-white text-blue-600 rounded-lg hover:bg-gray-100">
+            Logout
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" 
+             class="px-3 py-1 bg-white text-blue-600 rounded-lg hover:bg-gray-100">
+            Login
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Hamburger -->
+      <div class="md:hidden">
+        <button id="menu-btn" class="focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

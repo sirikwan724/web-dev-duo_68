@@ -1,0 +1,7 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Delete {{ object.name }}?</p>
+
+    <button type="submit">Delete Robot</button>
+</form>

@@ -1,0 +1,14 @@
+<li id="item-{{ robot.id }}" class="flex justify-between items-center border-b py-2">
+  <span>{{ robot.name }}</span>
+
+  <!-- 66114540724 -->
+  <button
+    hx-delete="{% url 'htmx_item_delete' robot.id %}"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+    hx-target="#item-{{ robot.id }}"
+    hx-swap="outerHTML"
+    hx-confirm="คุณยืนยันที่จะลบรายการนี้ใช่หรือไม่"
+    class="px-2 py-1 riunded text-red-600">
+    Delete
+  </button>
+</li>

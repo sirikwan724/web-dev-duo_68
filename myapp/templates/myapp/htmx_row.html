@@ -1,0 +1,22 @@
+<li id="item-{{ pk }}" class="flex justify-between items-center mx-auto gap-3 py-2 px-6 w-full">
+    <form 
+        class="flex items-center gap-2 w-3/4"
+        hx-headers = '{"X-CSRFToken" : "{{ csrf_token }}"}'
+        hx-target="#item-{{ pk }}"
+        hx-swap = "outerHTML"
+        hx-post = "{% url 'htmx_item_update' pk %}"
+    >
+        <input name="name" value="{{ obj.name }}" class="w-3/4 border px-4 py-2 rounded">
+        <button class="px-2 py-1 rounded bg-amber-500 text-white"> Update </button>
+    </form>
+    <p class="text-sm text-gray-400"> Update Time: <span> {{ obj.updated_time }}</span> </p>
+    <button 
+        hx-get = "{% url 'htmx_item_detail' pk %}"
+        hx-target = "#detail-panel"
+        hx-swap="innerHTML"
+        class="px-2 py-1 rounded bg-teal-700 text-white">
+        Detail
+    </button>
+    <button class="px-2 py-1 rounded bg-red-700 text-white">Delete</button>
+    
+</li>

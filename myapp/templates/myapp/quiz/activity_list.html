@@ -1,0 +1,65 @@
+{% extends "myapp/student/base.html" %}
+{% block content %}
+<!-- ถ้าตัว variable ของ alpinejs ยังโหลดไม่สมบูรณ์ จะไม่แสดง -->
+<style>[x-cloak]{display: none!important;}</style>
+
+<div x-data="{show:false, action:'', title:''}" @keydown.escape.window="show=false">
+    <div class="mx-auto p-6 space-y-6">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-medium">หน้ารวมกิจกรรม</h1>
+            <a href="{% url 'activity_create' %}" class="rounded-lg px-3 py-2 bg-indigo-600 text-white">สร้างกิจกรรม</a>
+        </div>
+        <div class="grid gap-4">
+            {% for a in activities %}
+                <div class="flex bg-white rounded-lg shadow-lg justify-between">
+                    <div class="my-auto mx-16 flex flex-col p-2">
+                        <div>
+                            <h3 class="text-base">ชื่อกิจกรรม: {{ a.title }} </h3>
+                            <p class="text-sm text-gray-600">คำอธิบาย: {{ a.description }} </p>
+                            <p class="text-xs text-gray-500"> สร้างเมื่อ: {{ a.created_at }}</p>
+                        </div>
+                    </div>
+                    <div class="my-4 mx-16 flex flex-col gap-1">
+                        <a href="{% url 'activity_builder' a.id %}" class="rounded bg-teal-500 p-2 text-white text-sm">จัดการกิจกรรม</a>
+                        
+                        <!-- ปุ่มลบ alpine js -->
+                        <button type="button" class="rounded bg-red-500 p-2 text-white text-sm"
+                        @click="
+                        show = true;
+                        action ='{% url 'activity_delete' a.id %}';
+                        title='{{ a.title }}';
+                        "> ลบกิจกกรม </button>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- modal ข้อความลบ -->
+    <div 
+    x-cloak
+    x-show="show" 
+    x-transition.opacity
+    class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 w-1/2 max-w rounded-xl bg-white p-6 shadow-lg"> 
+            <h3 class="text-lg">ยืนยันการลบกิจกรรม</h3>
+            <p class="text-sm text-gray-600">คุณกำลังจะลบกิจกกรม:</p>
+            <p class="rounded p-3 text-base" x-text="title"></p>
+            <p class="text-xs text-red-600">การลบนี้จะลบคำถามและตัวเลือกทั้งหมดภายในกิจกรรม</p>
+
+            <form class="flex justify-end gap-2" :action="action" method="post">
+                {% csrf_token %}
+                <button type="button" class="px-4 py-2 rounded border border-gray-400 hover:bg-gray-300" @click="show=false">
+                    ยกเลิก
+                </button>
+                <button type="submit" class="px-4 py-2 rounded text-white bg-red-500 hover:bg-red-700">
+                    ยืนยันการลบกิจกรรม
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

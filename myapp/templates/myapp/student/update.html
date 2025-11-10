@@ -1,0 +1,7 @@
+<form method="post" action="{% url 'student_update' pk=form.instance.id %}">
+    {% csrf_token %}
+    {{ form.name }}
+    <input type="date" name="dob" value="{{ form.instance.dob|date:'Y-m-d' }}">
+    {{ form.email }}
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Update Student</button>
+</form>

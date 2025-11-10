@@ -1,0 +1,24 @@
+{% extends "myapp/student/base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto p-6 space-y-6">
+    <h2 class="text-xl font-medium">สร้างกิจกรรมใหม่</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label class="block text-base text-gray-700">ชื่อกิจกรรม</label>
+             {{ form.title }}
+        </div>
+        <div>
+            <label class="block text-base text-gray-700">คำอธิบาย</label>
+            {{ form.description }}
+        </div>
+        <div class="flex items-center space-x-2">
+            {{ form.is_active }} <span class="text-sm"> เปิดใช้งาน </span>
+        </div>
+        <div class="flex justify-end mt-2 space-x-4">
+            <a href="{% url 'activity_list' %}" class="text-white px-4 py-2 rounded-lg bg-red-600">ยกเลิก</a>
+            <button class="px-4 py-2 rounded-lg bg-blue-600 text-white">บันทีก</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

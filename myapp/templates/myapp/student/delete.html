@@ -1,0 +1,5 @@
+<form method="post">
+    {% csrf_token %}
+    <p>Are you sure you want to delete the student "{{ object.name }}"?</p>
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Confirm Delete</button>
+</form>
